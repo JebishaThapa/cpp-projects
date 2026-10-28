@@ -1,22 +1,30 @@
 #include <iostream>
+#include <vector>
 #include <string>
+#include <algorithm>
 
-int main(){
-    std::string w{};
-    std:: string occurence{};
+int main() {
+    std::vector<std::string> words = {
+        "apple", "banana", "apple", "cherry", "banana", "apple"
+    };
 
-    std::cin >> w >> occurence;
+    if (words.empty()) {
+        return 0;
+    }
 
-    int len{static_cast<int>(w.find('occuurence'))};
+    std::sort(words.begin(), words.end());
 
-    if(w.length()>=2){
-        for (char c : w){
-        
+    size_t count = 1;
+    for (size_t i = 1; i < words.size(); ++i) {
+        if (words[i] == words[i - 1]) {
+            count++;
+        } else {
+            std::cout << words[i - 1] << ": " << count << " time(s)\n";
+            count = 1;
+        }
     }
     
- 
-        
-    }
-    
+    std::cout << words.back() << ": " << count << " time(s)\n";
+
     return 0;
 }
