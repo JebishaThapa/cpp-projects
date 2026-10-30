@@ -1,25 +1,17 @@
 #include <iostream>
-#include <main>
+#include <vector>
 
-int main(){
-    std::string w{};
-    std::cin >> w;
 
-    int left{};
-    int right{static_cast<int>(w.length())};
-    int righPoint = right-1;
-    
+bool isPalindromeNumber(int num){
+    if (num < 0) return false;
 
-    while (left < righPoint){
-        if (w[left]!=w[righPoint]){
-            return false;
-        }
-        
+    int original = num;
+    int reversed = 0;
 
-        left++;
-        righPoint--;
+    while (num > 0){
+        int digit = num % 10;
+        reversed = reversed * 10 + digit;
+        num /= 10;
     }
-
-
-    return 0;
+    return original == reversed;
 }
