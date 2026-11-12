@@ -4,13 +4,37 @@
 int main() {
     int n{};
     std::cin >> n;
-    int highest{};
-    int secondhighest{};
-    
-    for (int i=0; i<n;i++){
-        if (n[i]>highest){
-            
+
+    std::vector<int> a(n);
+    for (int i = 0; i < n; ++i){
+        std::cin >> a[i];
+    }
+
+    int first = a[0];
+    for (int i=1; i < n; ++i){
+        if (a[i] > first){
+            first = a[i];
         }
     }
+
+    bool found = false;
+    int second = 0;
+
+    for (int i= 0; i<n; ++i){
+        if (a[i]< first){
+            if (!found || a[i] > second){
+                second = a[i];
+                found = true;
+            }
+        }
+    }
+    
+    if (!found){
+        std::cout << "NONE\n";
+    }else{
+        std::cout << second << "\n";
+    }
+
     return 0;
+
 }
