@@ -17,3 +17,4 @@ int main(){
     std::cout << output;
 return 0;
 }
+

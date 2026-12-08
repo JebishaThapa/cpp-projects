@@ -24,7 +24,7 @@ int main(){
         arrS[c - 'a']++;
     }
 
-    //see between two if the frequency and length of character same we delete the rest diff btween first word and second word
+    
 
     return 0;
 }
